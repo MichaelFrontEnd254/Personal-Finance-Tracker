@@ -1,0 +1,252 @@
+/* ==========================================================================
+   1. VARIABLES & RESETS
+   ========================================================================== */
+:root {
+  --bg-main: #0f0f0f;
+  /* Soft slate white */
+  --bg-card: #ffffff;
+  /* Pure crisp white */
+  --text-main: #0f172a;
+  /* Deep slate gray */
+  --text-muted: #64748b;
+  /* Light slate for subtext */
+  --primary: #6366f1;
+  /* Indigo accent */
+  --success: #10b981;
+  /* Crisp emerald green */
+  --danger: #ef4444;
+  /* Vibrant scarlet red */
+  --border: #e2e8f0;
+  /* Soft borders */
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+  padding: 40px 20px;
+}
+
+/* Container limits app width and centers it on desktop views */
+.tracker-container {
+  max-width: 600px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 0.9rem;
+  border: 0.5px solid #3f3f3f65;
+  padding: 20px;
+  border-radius: 20px;
+  color: #ffffff;
+}
+
+h2 {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  margin-bottom: 24px;
+  text-align: center;
+  color: var(--bg-card);
+}
+
+h2 span {
+  color: #6366f1;
+}
+
+h3 {
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 32px 0 16px 0;
+  color: var(--bg-card);
+}
+
+#date {
+  font-size: 12px;
+  text-align: right;
+  font-family: fantasy;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   2. BALANCE BOARD (CSS GRID)
+   ========================================================================== */
+.balance-board {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.board-card {
+  background-color: var(--bg-card);
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+.board-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+#net-balance {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* Grid splits Income and Expense cards evenly into columns */
+.board-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.board-card.income {
+  border-left: 4px solid var(--success);
+}
+
+.board-card.expense {
+  border-left: 4px solid var(--danger);
+}
+
+.board-card p {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+#total-income {
+  color: var(--success);
+}
+
+#total-expense {
+  color: var(--danger);
+}
+
+/* ==========================================================================
+   3. TRANSACTION FORM
+   ========================================================================== */
+#transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--bg-card);
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+#transaction-form input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1rem;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  color: var(--bg-card);
+}
+
+#transaction-form input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+#transaction-form button {
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+#transaction-form button:hover {
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   4. HISTORY LEDGER LIST
+   ========================================================================== */
+.ledger-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Dynamic list item structure built with flexbox */
+.ledger-item {
+  background-color: var(--bg-card);
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+  border-right: 5px solid var(--border);
+  /* Gray indicator placeholder */
+}
+
+/* Class indicators appended via JS loop depending on amount */
+.ledger-item.plus {
+  border-right-color: var(--success);
+}
+
+.ledger-item.minus {
+  border-right-color: var(--danger);
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-text {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.item-amount {
+  font-weight: 700;
+}
+
+/* Container holding amount text and delete utility button */
+.item-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+}
+
+.delete-btn:hover {
+  color: var(--danger);
+  background-color: rgba(239, 68, 68, 0.08);
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="CSS/styles.css">
+  <link rel="icon" type="image/png" href="tracker-favicon.jpg">
+</head>
+
+<body>
+
+  <div class="tracker-container">
+    <h2><span>Michael's</span> Finance Tracker</h2>
+
+    <div class="date-cantainer">
+      <p id="date"></p>
+    </div>
+
+    <div class="balance-board">
+      <div class="board-card">
+        <h3>Net Balance</h3>
+        <h1 id="net-balance">$0.00</h1>
+      </div>
+      <div class="board-row">
+        <div class="board-card income">
+          <h3>Total Income</h3>
+          <p id="total-income">+$0.00</p>
+        </div>
+        <div class="board-card expense">
+          <h3>Total Expenses</h3>
+          <p id="total-expense">-$0.00</p>
+        </div>
+      </div>
+    </div>
+
+    <form id="transaction-form">
+      <input type="text" id="text-input" placeholder="What did you buy/earn?" required>
+
+      <input type="number" id="amount-input" placeholder="Amount (e.g. -50 for dinner, 200 for salary)" step="0.01"
+        required>
+
+      <button type="submit">Add Transaction</button>
+    </form>
+
+    <h3>Transaction History</h3>
+    <ul id="transaction-list" class="ledger-list"></ul>
+  </div>
+
+  <script src="JS/index.js"></script>
+</body>
+
+</html>
